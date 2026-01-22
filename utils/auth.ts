@@ -1,7 +1,9 @@
 // tests/api/auth.ts
 import { APIRequestContext, Page } from '@playwright/test';
+import { getEnvConfig } from '../config/environments';
 
-const BASE_URL = 'https://dev-portal-api.meganova.ai';
+const envConfig = getEnvConfig();
+const BASE_URL = process.env.API_URL || envConfig.apiUrl;
 
 export async function loginAndGetToken(request: APIRequestContext, username: string, password: string): Promise<string> {
   const formData = new URLSearchParams();

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Valid user login",
+    "data": {
+      "email": "valid@example.com",
+      "password": "validPassword123",
+      "expectedResult": "success"
+    },
+    "tags": ["smoke", "critical"]
+  },
+  {
+    "name": "Invalid email format",
+    "data": {
+      "email": "invalid-email",
+      "password": "password123",
+      "expectedResult": "error",
+      "errorMessage": "Invalid email format"
+    },
+    "tags": ["negative", "validation"]
+  },
+  {
+    "name": "Empty credentials",
+    "data": {
+      "email": "",
+      "password": "",
+      "expectedResult": "error",
+      "errorMessage": "Email and password are required"
+    },
+    "tags": ["negative", "validation"]
+  },
+  {
+    "name": "SQL injection attempt",
+    "data": {
+      "email": "admin@example.com' OR '1'='1",
+      "password": "' OR '1'='1",
+      "expectedResult": "error",
+      "errorMessage": "Invalid credentials"
+    },
+    "tags": ["security", "negative"]
+  },
+  {
+    "name": "XSS attempt in email",
+    "data": {
+      "email": "<script>alert('xss')</script>@example.com",
+      "password": "password123",
+      "expectedResult": "error",
+      "errorMessage": "Invalid email format"
+    },
+    "tags": ["security", "negative"]
+  }
+]
